@@ -14,10 +14,12 @@ Na primeira vez o Windows pode perguntar se o Node pode usar a rede. Para os ami
 
 ## O que tem no jogo
 
+- **Conta do técnico:** o jogo abre no cadastro (nome, usuário, e-mail opcional, time do coração e senha). Cada conta tem as próprias carreiras. As contas ficam guardadas no navegador do aparelho; a senha separa os perfis de quem divide o mesmo computador e não vale em outro aparelho.
+- **Página inicial:** de um lado o Jogar (continuar, nova carreira, amistoso, online), do outro as Novidades do jogo.
 - **Mundo:** 188 clubes reais e cerca de 5.300 jogadores, 9 ligas (Séries A, B e C do Brasil, Inglaterra, Espanha, Itália, Alemanha, Portugal e Argentina), copas nacionais, torneios continentais, Mundial, acesso e rebaixamento.
 - **Jogadores:** 30 atributos, posições alternativas, características, moral, ritmo, forma, lesões, suspensões, camisa do clube com nome e número, histórico e álbum de figurinhas.
 - **Tática:** 12 formações, posição livre com arrastar e soltar, funções por posição, 8 instruções de time, bola parada, capitão e entrosamento.
-- **Dia de jogo:** preleção, clima, melhores momentos ou jogo completo, substituições, mudança de tática e de esquema, gritos à beira do campo, conversa no intervalo, disputa por pênaltis nos mata-matas, narração escrita e falada, mapa de finalizações, gols esperados, pressão, notas e a aba Leitura, que explica o que está acontecendo em campo e o que mudou depois da sua última mexida.
+- **Dia de jogo:** preleção, clima, melhores momentos ou jogo completo, modo Rodada (sem o 2D, com todos os jogos em lista, placar ao vivo e os acontecimentos ao lado), substituições, prancheta ao vivo (o campo com os onze para arrastar, inverter e trocar funções com a bola rolando), mudança de tática e de esquema, gritos à beira do campo, conversa no intervalo, disputa por pênaltis nos mata-matas, lista de lances importantes, mapa de finalizações, gols esperados, pressão, notas e a aba Leitura, que explica o que está acontecendo em campo e o que mudou depois da sua última mexida.
 - **Mercado:** negociação com clube e empresário, luvas, empréstimos, propostas por seus atletas, olheiros e garimpo.
 - **Clube:** finanças, banco, patrocínio, ingresso, ampliação do estádio, cinco instalações, comissão técnica, base e peneira.
 - **História:** jornal, torcida comentando, entrevistas, eventos de vestiário, diretoria, demissão, convites, formação e cursos do treinador, troféus, recordes e prêmios do ano.
@@ -34,6 +36,14 @@ Nenhum placar é sorteado ou combinado antes. O resultado é a soma dos lances, 
 - **Outros jogos da rodada:** correm ao mesmo tempo que o seu, jogada a jogada, em um motor mais leve (`js/lance.js`) com as mesmas regras de rendimento.
 
 Para conferir: `node tools/efeitos.js` coloca dois times idênticos em campo, muda uma coisa por vez e mede a diferença.
+
+## Jogadas do 2D
+
+Além de passe, condução, chute e cruzamento, o motor conhece: tabela, virada de jogo, bola enfiada, lançamento, pivô, ultrapassagem do lateral, apoio do centroavante, diagonal do ponta, cruzamento na primeira ou na segunda trave, cruzamento antecipado, bola rolada para trás da linha de fundo, domínio orientado, domínio ruim, toque de primeira, voleio, cobertura, carrinho, antecipação e os nomes dos dribles. Na bola parada há escanteio na primeira trave, na segunda, curto e rolado para a entrada da área, barreira nas faltas e lateral jogado na área. As jogadas ensaiadas se escolhem em Tática, Bola parada. Cada jogada depende dos atributos de quem participa e aparece com o nome sobre o jogador e na narração.
+
+## Novidades
+
+As notícias da página inicial ficam em `js/novidades.js`. Na cópia do projeto (não no site publicado) a página inicial mostra "Escrever novidade": o texto aparece na hora nessa cópia e o botão "Baixar novidades.js" gera o arquivo para colocar no lugar do antigo antes de publicar.
 
 ## Formação do treinador
 
@@ -66,6 +76,7 @@ A versão sem servidor (carreira, amistoso e desafio por código) fica em `site/
 - `js/data.js`, `js/gen.js`, `js/art.js` clubes, geração de jogadores e desenhos
 - `js/pitch.js` campo em canvas e som
 - `js/app.js`, `js/views.js`, `js/matchui.js`, `js/online.js` telas
+- `js/conta.js` conta do técnico e página inicial; `js/novidades.js` textos das novidades
 - `server.js` arquivos e salas online
 - `build.js` gera `dist/index.html`, a versão de um arquivo só, e `site/index.html`, a do GitHub Pages
 - `tools/` testes e calibragem do motor: `bateria.js` (regras da carreira), `efeitos.js` (peso de cada fator), `calibra.js` (médias de uma temporada), `ataque-online.js` (servidor) e `macaco.js` (cliques ao acaso na tela)

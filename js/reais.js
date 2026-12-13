@@ -86,7 +86,7 @@ Ruan Pablo~Ruan Pablo Barbosa Sousa~BRA~PE~ATA~2008-7-23~183~D~70~80~77~2030
 David Duarte~David de Duarte Macedo~BRA~ZAG~~1995-1-24~192~D~68~69~33~2027
 Ademir~Ademir da Silva Santos Júnior~BRA~PD~~1995-2-16~172~E~67~68~7~
 Mateo Sanabria~~ARG~PE~PD~2004-3-31~178~D~66~69~23~2030
-Léo Vieira~Leonardo da Silva Vieira~BRA~GOL~~1990-9-22~193~D~65~65~22~
+Léo Vieira~Leonardo da Silva Vieira~BRA~GOL~~1990-9-22~193~D~70~70~22~
 Román Gómez~Román Agustín Gómez~ARG~LD~~2004-7-14~181~D~64~68~31~2030
 Everaldo~Everaldo Stum~BRA~ATA~~1991-7-5~181~D~64~65~27~2027
 Marco Moreno~Marco Moreno Ojeda~ESP~ZAG~~2001-7-31~191~D~61~61~3~2031
@@ -99,7 +99,7 @@ Kauê Furquim~Kauê Junior Furquim da Silva~BRA~PD~~2009-2-27~173~E~47~58~57~`);
 T('CFC', 71, '', `
 Pedro Morisco~Pedro Luccas Morisco da Silva~BRA~GOL~~2004-1-10~191~D~73~75~1~2027
 Lucas Ronier~Lucas Ronier Vieira Pires~BRA~PD~PE~2004-11-26~163~E~72~76~11~2027
-Breno Lopes~Breno Henrique Vasconcelos Lopes~BRA~PE~ATA~1996-1-24~178~D~71~71~77~2029
+Breno Lopes~Breno Henrique Vasconcelos Lopes~BRA~PE~ATA~1996-1-24~178~D~74~74~77~2029
 Nicolás Fonseca~~URU~VOL~~1998-10-19~181~D~69~70~5~2027
 Fabricio Bustos~Fabricio Tomás Bustos Sein~ARG~LD~~1996-4-28~167~D~69~69~14~
 Pedro Rocha~Pedro Rocha Neves~BRA~ATA~PE~1994-10-1~178~D~69~70~32~
@@ -108,7 +108,7 @@ Joaquín Lavega~Joaquín Lavega Colzada~URU~PE~PD~2005-2-3~172~E~69~75~7~2027
 Sebastián Gómez~Sebastián Gómez Londoño~COL~MC~~1996-6-3~178~E~68~69~19~2028
 Felipe Jonatan~Felipe Jonatan Rocha Andrade~BRA~LE~~1998-2-15~176~E~67~67~6~2027
 Josué Pesqueira~Josué Filipe Soares Pesqueira~POR~MEI~~1990-9-17~174~E~65~66~10~
-Pedro Rangel~Pedro Felipe de Faria Rangel~BRA~GOL~~2000-6-29~192~D~65~65~22~2028
+Pedro Rangel~Pedro Felipe de Faria Rangel~BRA~GOL~~2000-6-29~192~D~69~69~22~2028
 Tiago Cóser~~BRA~ZAG~~2004-1-16~187~D~64~66~23~2027
 Keno~Marcos da Silva França~BRA~PE~~1989-9-10~179~D~64~65~20~2027
 Tinga~Guilherme de Jesus da Silva~BRA~LD~~1993-9-1~179~D~63~64~2~
@@ -130,7 +130,7 @@ Paulo Roberto~Paulo Roberto da Silva Souza~BRA~ATA~~2005-5-20~185~~57~62~18~`);
 T('CRU', 79, 'Artur Jorge', `
 Kaio Jorge~Kaio Jorge Pinto Ramos~BRA~ATA~~2002-1-24~182~D~82~82~19~2030
 Gerson~Gerson Santos da Silva~BRA~MC~~1997-5-20~184~E~80~81~8~2030
-Matheus Pereira~Matheus Fellipe Costa Pereira~BRA~MEI~PD~1996-5-5~175~E~80~80~10~2028
+Matheus Pereira~Matheus Fellipe Costa Pereira~BRA~MEI~PD~1996-5-5~175~E~82~82~10~2028
 Fabrício Bruno~Fabrício Bruno Soares de Faria~BRA~ZAG~~1996-2-12~192~D~79~80~15~2030
 Luis Sinisterra~Luis Fernando Sinisterra Lucumí~COL~PE~~1999-6-17~172~D~77~77~17~2028
 Luciano Rodríguez~Luciano Rodríguez Rosales~URU~ATA~PE~2003-7-16~179~D~76~78~97~2027
@@ -192,7 +192,7 @@ T('GRE', 75, 'Renato Portaluppi', `
 Juan Nardoni~Juan Ignacio Martín Nardoni~ARG~MC~~2002-7-14~179~D~76~76~5~2029
 Francis Amuzu~Francis Apelete Amuzu~GAN~PE~~1999-8-23~170~D~76~77~9~
 Tetê~Mateus Cardoso Lemos Martins~BRA~PD~~2000-2-15~175~E~76~77~11~
-Weverton~Weverton Pereira da Silva~BRA~GOL~~1987-12-13~189~D~72~72~1~2028
+Weverton~Weverton Pereira da Silva~BRA~GOL~~1987-12-13~189~D~77~77~1~2028
 Erick Noriega~Erick Carlos Noriega Loret de Mola~PER~VOL~ZAG~2001-10-22~180~D~72~73~8~2028
 Mathías Villasanti~Mathías Adalberto Villasanti Rolón~PAR~VOL~MC~1997-1-24~178~D~72~72~20~2029
 Marlon~Marlon Rodrigues Xavier~BRA~LE~~1997-5-20~173~E~72~72~23~2028
@@ -314,7 +314,7 @@ T('RBB', 75, 'Vagner Mancini', `
 Juninho Capixaba~Luis Antônio da Rocha Júnior~BRA~LE~~1997-7-6~176~E~76~76~29~2028
 Cleiton~Cleiton Schwengber~BRA~GOL~~1997-8-19~190~D~75~77~1~2027
 Isidro Pitta~Isidro Miguel Pitta Saldivar~PAR~ATA~~1999-8-14~183~D~75~75~9~2028
-Tiago Volpi~Tiago Luis Volpi~BRA~GOL~~1990-12-19~188~D~73~75~18~
+Tiago Volpi~Tiago Luis Volpi~BRA~GOL~~1990-12-19~188~D~77~77~18~
 Lucas Barbosa~Lucas Henrique Barbosa~BRA~PD~MEI~2001-2-22~193~E~73~74~21~2029
 Fabinho~Fábio Silva de Freitas~BRA~VOL~~2002-4-9~178~D~72~73~5~2029
 Nacho Sosa~Ignacio Sosa Ospital~URU~MC~~2003-8-31~175~D~72~74~15~2030
@@ -436,12 +436,12 @@ Fintelman~~BRA~GOL~~2001-7-20~195~D~51~52~35~2027
 Yuri Sena~Yuri Sena dos Reis Batista~BRA~GOL~~2001-1-3~190~D~47~48~71~`);
 T('FLA', 83, 'Joaquín Papa', `
 Lucas Paquetá~Lucas Tolentino Coelho de Lima~BRA~MEI~~1997-8-27~183~E~84~84~11~
-Giorgian de Arrascaeta~Giorgian Daniel de Arrascaeta Benedetti~URU~MEI~~1994-6-1~174~D~82~83~10~2028
+Giorgian de Arrascaeta~Giorgian Daniel de Arrascaeta Benedetti~URU~MEI~~1994-6-1~174~D~84~84~10~2028
 Agustín Rossi~Agustín Daniel Rossi~ARG~GOL~~1995-8-21~193~D~81~82~1~2027
 Pedro~Pedro Guilherme Abreu dos Santos~BRA~ATA~~1997-6-20~185~D~81~82~9~2027
 Léo Ortiz~Leonardo Rech Ortiz~BRA~ZAG~~1996-1-3~186~D~80~81~3~2028
 Léo Pereira~Leonardo Pereira~BRA~ZAG~~1996-1-31~189~E~79~80~4~2027
-Samuel Lino~Samuel Dias Lino~BRA~PE~LE~1999-12-23~177~D~79~80~16~2029
+Samuel Lino~Samuel Dias Lino~BRA~PE~LE~1999-12-23~177~D~81~81~16~2029
 Jorginho~Jorge Luiz Frello Filho~ITA~VOL~~1991-12-20~180~D~78~79~21~2028
 Jorge Carrascal~Jorge Andrés Carrascal Guardo~COL~MEI~~1998-5-25~180~D~78~79~15~2029
 Luiz Araújo~Luiz de Araújo Guimarães Neto~BRA~PD~PE~1996-6-2~175~E~76~77~7~2027
@@ -450,7 +450,7 @@ Vitão~Vitor Eduardo da Silva Matos~BRA~ZAG~~2000-2-2~186~D~76~77~44~2029
 Evertton Araújo~~BRA~VOL~~2003-2-28~184~D~76~77~52~2028
 Gonzalo Plata~Gonzalo Jordy Plata Jiménez~EQU~PD~~2000-11-1~178~E~76~77~19~2029
 Erick Pulgar~Erick Antonio Pulgar Farfán~CHI~VOL~~1994-1-15~187~D~75~76~5~2027
-Danilo~Danilo Luiz da Silva~BRA~ZAG~LD~1991-7-16~184~D~74~76~13~
+Danilo~Danilo Luiz da Silva~BRA~ZAG~LD~1991-7-16~184~D~77~77~13~
 Andrew~Andrew da Silva Ventura~BRA~GOL~~2001-7-1~189~D~74~74~42~2029
 Ayrton Lucas~Ayrton Lucas Dantas de Medeiros~BRA~LE~~1997-6-19~180~E~72~72~6~2027
 Emerson Royal~Emerson Aparecido Leite de Souza Junior~BRA~LD~ZAG~1999-1-14~183~D~72~73~22~2028
@@ -532,7 +532,7 @@ Jhon Arias~Jhon Adolfo Arias Andrade~COL~PD~MEI~1997-9-21~170~D~79~80~11~2029
 Maurício~Maurício Magalhães Prado~PAR~MEI~~2001-6-22~175~E~79~80~18~2028
 Carlos Miguel~Carlos Miguel dos Santos Pereira~BRA~GOL~~1998-10-9~204~E~77~77~1~2030
 Joaquín Piquerez~Joaquín Piquerez Moreira~URU~LE~~1998-8-24~185~E~77~78~22~2030
-Marlon Freitas~Marlon Rodrigues de Freitas~BRA~VOL~~1995-3-27~185~D~76~77~17~2028
+Marlon Freitas~Marlon Rodrigues de Freitas~BRA~VOL~~1995-3-27~185~D~77~77~17~2028
 Paulinho~Paulo Henrique Sampaio Filho~BRA~ATA~MEI,PD~2000-7-15~177~D~76~77~10~2029
 Ramón Sosa~Ramón Sosa Acosta~PAR~ATA~MEI,PD~1999-8-31~178~D~76~77~19~2030
 Alexander Barboza~Alexander Nahuel Barboza Ullúa~ARG~ZAG~~1995-3-16~192~E~75~76~2~2028
@@ -936,7 +936,7 @@ Marcos Vinícius~Marcos Vinícius da Silva Santos~BRA~LD~~1997-3-26~176~D~58~59~
 Murilo Câmara~~BRA~ZAG~~2001-6-13~~~58~58~29~
 Danilo Cunha~~BRA~LE~~1998-10-1~~~58~59~66~
 Ezequiel Ribeiro~~BRA~GOL~~2000-7-19~~~57~58~41~
-Tadeu~Tadeu Antônio Ferreira~BRA~GOL~~1992-2-4~184~~56~56~23~
+Tadeu~Tadeu Antônio Ferreira~BRA~GOL~~1992-2-4~184~~62~62~23~
 Jean Carlos~Jean Carlos Alves Ferreira~BRA~MEI~~2005-5-8~175~~56~64~21~
 Wellington Rato~Wellington Soares da Silva~BRA~MEI~~1992-6-28~172~~56~56~27~2027
 Gegê~Geirton Marques Aires~BRA~MEI~~1994-1-28~175~~56~56~28~

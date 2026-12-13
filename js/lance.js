@@ -7,6 +7,8 @@
   const WING = { GOL: 0, ZAG: .03, LD: 1.1, LE: 1.1, VOL: .15, MC: .4, MEI: .7, PD: 2.6, PE: 2.6, ATA: .35 }, WDEF = { GOL: 0, ZAG: .5, LD: 2.4, LE: 2.4, VOL: .5, MC: .3, MEI: .1, PD: .35, PE: .35, ATA: 0 };
   const CREA = { GOL: 0, ZAG: .08, LD: .25, LE: .25, VOL: .6, MC: 1.6, MEI: 2.6, PD: 1, PE: 1, ATA: .8 }, CDEF = { GOL: 0, ZAG: 2.2, LD: .6, LE: .6, VOL: 1.7, MC: .7, MEI: .15, PD: .1, PE: .1, ATA: 0 };
   const FIN = { GOL: 0, ZAG: .06, LD: .16, LE: .16, VOL: .25, MC: .95, MEI: 1.5, PD: 1.5, PE: 1.5, ATA: 1.75 }, HEAD = { GOL: 0, ZAG: .8, LD: .15, LE: .15, VOL: .35, MC: .5, MEI: .7, PD: .9, PE: .9, ATA: 1.6 }, SETP = { GOL: 0, ZAG: 2.6, LD: .3, LE: .3, VOL: 1, MC: .7, MEI: .5, PD: .5, PE: .5, ATA: 1.3 };
+  // calibragem: chance de pênalti em falta na área, facilidade de chegar ao ataque e qualidade média da chance
+  const LP = FP.LP = { pen: .07, ent: -.85, xg: .6 };
   class Lance {
     constructor(o) {
       this.o = o; this.r = new FP.RNG(o.seed); this.clock = 0; this.half = 1; this.score = [0, 0]; this.ev = []; this.shots = []; this.mom = []; this.done = false; this.pens = null; this.tick = 0; this.thr = [0, 0]; this.poss = [0, 0]; this.lm = 0; this.ctr = false;
@@ -38,7 +40,7 @@
       else if (w === 1) { c = this.pick(A, CREA); q = this.pick(B, CDEF); e2 = this.sk(c, { vis: 3, pas: 3, tec: 2, dri: 1, dec: 1 }) - this.sk(q, { pos: 4, ant: 2, mar: 2, des: 2 }) + (this.n(A, CREA) / 7.5 - this.n(B, CDEF) / 8.5) * .12; A.side[1]++; }
       else { c = this.pick(A, HEAD); q = this.pick(B, CDEF); e2 = this.sk(c, { cab: 2, for: 2, imp: 1, vel: 2, ant: 1 }) - this.sk(q, { cab: 2, for: 2, imp: 1, vel: 1, pos: 2 }) - .02; A.side[1]++; }
       e2 += (A.n - B.n) * .045 + (d.men - 2) * .018 + men * .022 + (ctr ? .045 + (d.lin - 2) * .02 : 0) + (d.lin - 2) * .008 * (this.s(c, 'vel') > this.s(q, 'vel') ? 1 : -1) - (d.wid !== undefined && w === 0 ? 0 : 0);
-      if (!r.chance(sig(-.92 + e2 * K))) {
+      if (!r.chance(sig(LP.ent + e2 * K))) {
         if (this.hit(q, c, .13)) return this.foul(q, c, w === 1 ? .8 : .7); q.tkl++; q.rt += .05; this.T[u].st.tk++;
         if (r.chance(.1)) { A.st.co++; return this.setPiece(t, A, B); }
         const z = this.pick(A, FIN); if (r.chance(.1 + this.s(z, 'lon') * .12 * (1 + (z.r.shoot || 0)))) return this.shot(t, z, c === z ? p2 : c, r.f(.015, .05), 'lon');
@@ -48,7 +50,7 @@
       // último passe e finalização
       const z = w === 0 && r.chance(.5) ? (head = true, this.pick(A, HEAD, c)) : this.pick(A, FIN, w === 1 ? null : c), m = this.pick(B, CDEF); const lead = w === 0 ? this.s(c, 'cru') : this.s(c, 'vis') * .5 + this.s(c, 'pas') * .5;
       const gap = this.sk(z, head ? { cab: 3, imp: 2, ant: 1 } : { ant: 2, ace: 2, tec: 1 }) - this.sk(m, head ? { cab: 3, imp: 2, pos: 2 } : { pos: 3, mar: 2, ant: 1 }) + (lead - .65) * .6; if (!r.chance(sig(.35 + gap * 3.5))) { m.rt += .04; if (r.chance(.2)) { A.st.co++; return this.setPiece(t, A, B); } return this.lose(r.chance(.35), u); }
-      xg = clamp(Math.exp(r.g(head ? -2.8 : -2.5, .62) + gap * 1.1 + (ctr ? .2 : 0)), .02, .7); this.shot(t, z, c === z ? p2 : c, xg, head ? 'head' : 'fin');
+      xg = clamp(Math.exp(LP.xg + r.g(head ? -2.8 : -2.5, .62) + gap * 1.1 + (ctr ? .2 : 0)), .02, .7); this.shot(t, z, c === z ? p2 : c, xg, head ? 'head' : 'fin');
     }
     hit(q, o, b) { return this.r.chance(clamp(b + this.T[q.t].tac.tac * .014 + (q.a.agr - .6) * .12 - (this.s(q, 'dec') - .62) * .12, .01, .4)); }
     setPiece(t, A, B) { const r = this.r, k = A.on.find(p => p.id === A.takers.cor && !p.off) || this.best(A, p => p.a.cru + p.a.bpa * .6), z = this.pick(A, SETP, k), m = this.pick(B, SETP), gk = this.gk(1 - t), g = this.sk(z, { cab: 3, imp: 2, for: 1 }) - this.sk(m, { cab: 3, imp: 2, pos: 1 }) + (this.s(k, 'cru') * .6 + this.s(k, 'bpa') * .4 - .65) * .7 - (this.s(gk, 'aer') - .62) * .4; if (r.chance(sig(-1.3 + g * 4))) return this.shot(t, z, k, clamp(Math.exp(r.g(-2.95, .5)), .02, .4), 'head'); this.lose(r.chance(.3), 1 - t); }
@@ -64,7 +66,7 @@
       const r = this.r, t = o.t, T = this.T[q.t], A = this.T[t]; q.fo++; T.st.fo++; q.rt -= .04; const v = r.next(), y = .11 + T.tac.tac * .03 + q.a.agr * .09 + (q.tr.includes('esquentado') ? .06 : 0); let red = v < .0035; if (!red && v < y * (q.yc ? .25 : 1)) { q.yc++; q.rt -= .2; T.st.yc++; this.log('yellow', { t: q.t, p: q.id }); red = q.yc > 1; }
       if (red) { q.rc = 1; q.rt -= 1.2; q.off = true; q.m1 = this.min; T.st.rc++; this.log('red', { t: q.t, p: q.id }); this.mood(q.t, z => -.05 * (1.5 - z.a.det)); if (q.pos === 'GOL') this.fixGk(q.t); }
       if (r.chance(.016 * (o.tr.includes('vidro') ? 2.5 : o.tr.includes('ferro') ? .3 : 1) * (1.6 - o.en))) this.injure(o);
-      if (deep > .9 && r.chance(.42)) { const k = A.on.find(p => p.id === A.takers.pen && !p.off) || this.best(A, p => p.a.fin + p.a.com + p.a.bpa * .5), gk = this.gk(1 - t), s = this.penKick(k, gk); k.sht++; A.st.sh++; A.st.xg += .76; this.log('pen', { t, p: o.id, p2: q.id }); if (s.on && !this.penSave(s, gk)) return this.gol(t, k, null, 'pen'); if (s.on) { gk.sv++; gk.rt += .6; A.st.so++; } k.rt -= .3; k.mo = Math.max(.08, k.mo - .08); return this.lose(false, 1 - t); }
+      if (deep > .9 && r.chance(LP.pen)) { const k = A.on.find(p => p.id === A.takers.pen && !p.off) || this.best(A, p => p.a.fin + p.a.com + p.a.bpa * .5), gk = this.gk(1 - t), s = this.penKick(k, gk); k.sht++; A.st.sh++; A.st.xg += .76; this.log('pen', { t, p: o.id, p2: q.id }); if (s.on && !this.penSave(s, gk)) return this.gol(t, k, null, 'pen'); if (s.on) { gk.sv++; gk.rt += .6; A.st.so++; } k.rt -= .3; k.mo = Math.max(.08, k.mo - .08); return this.lose(false, 1 - t); }
       if (deep > .65 && r.chance(.28)) { const k = A.on.find(p => p.id === A.takers.fal && !p.off) || this.best(A, p => p.a.bpa * 2 + p.a.cru); return r.chance(.35) ? this.shot(t, k, null, r.f(.03, .09), 'fk') : this.setPiece(t, A, T); } this.t = t;
     }
     finish() {
