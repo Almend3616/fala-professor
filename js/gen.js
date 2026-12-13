@@ -123,18 +123,20 @@
   /* ---------- escalação automática ---------- */
   // avalia quem rende mais agora: nota na posição x condição x moral
   FP.ready = (p, pos) => FP.effAt(p, pos) * (.72 + .28 * Math.min(1, p.con / 92)) * (.95 + p.mor / 2000) * (.97 + p.sh / 3300);
-  FP.autoXI = (players, form, ok) => {
+  FP.autoXI = (players, form, ok, lim) => {
     const slots = D.FORM[form].map(s => ({ x: s[0], y: s[1], r: s[2], pos: D.zone(s[0], s[1]) }));
     const av = players.filter(p => !ok || ok(p)); const used = new Set(), xi = Array(11).fill(null);
     // gulosa por escassez: pega sempre o melhor par vaga-jogador
     const pairs = []; slots.forEach((s, i) => av.forEach(p => pairs.push([i, p, FP.ready(p, s.pos) + (s.pos === 'GOL' ? 100 : 0)])));
     pairs.sort((a, b) => b[2] - a[2]);
-    for (const [i, p] of pairs) if (!xi[i] && !used.has(p.id)) { xi[i] = p.id; used.add(p.id); }
-    return { xi, slots, bench: FP.autoBench(av, used) };
+    let nf = 0; const cabe = p => !lim || !lim.f(p) || nf < lim.n; // lim: estrangeiros na súmula
+    for (const [i, p] of pairs) if (!xi[i] && !used.has(p.id) && cabe(p)) { xi[i] = p.id; used.add(p.id); if (lim && lim.f(p)) nf++; }
+    return { xi, slots, bench: FP.autoBench(av, used, lim) };
   };
-  FP.autoBench = (av, used) => {
+  FP.autoBench = (av, used, lim) => {
+    let nf = lim ? av.filter(p => used.has(p.id) && lim.f(p)).length : 0;
     const rest = av.filter(p => !used.has(p.id)).sort((a, b) => FP.ready(b, b.pos) - FP.ready(a, a.pos)); const b = [];
-    const take = f => { const p = rest.find(q => !b.includes(q) && f(q)); if (p) b.push(p); };
+    const take = f => { const p = rest.find(q => !b.includes(q) && f(q) && (!lim || !lim.f(q) || nf < lim.n)); if (p) { b.push(p); if (lim && lim.f(p)) nf++; } };
     take(p => p.pos === 'GOL'); take(p => p.pos === 'ZAG'); take(p => D.LINE[p.pos] === 1); take(p => D.LINE[p.pos] === 2); take(p => D.LINE[p.pos] === 2); take(p => D.LINE[p.pos] === 3); take(p => p.pos === 'ATA');
     while (b.length < 12) { const n = b.length; take(p => p.pos !== 'GOL'); if (b.length === n) break; }
     return b.slice(0, 12).map(p => p.id);

@@ -20,7 +20,8 @@ Na primeira vez o Windows pode perguntar se o Node pode usar a rede. Para os ami
 - **Jogadores:** 30 atributos, posições alternativas, características, moral, ritmo, forma, lesões, suspensões, camisa do clube com nome e número, histórico e álbum de figurinhas.
 - **Tática:** 12 formações, posição livre com arrastar e soltar, funções por posição, 8 instruções de time, bola parada, capitão e entrosamento.
 - **Dia de jogo:** preleção, clima, melhores momentos ou jogo completo, modo Rodada (sem o 2D, com todos os jogos em lista, placar ao vivo e os acontecimentos ao lado), substituições, prancheta ao vivo (o campo com os onze para arrastar, inverter e trocar funções com a bola rolando), mudança de tática e de esquema, gritos à beira do campo, conversa no intervalo, disputa por pênaltis nos mata-matas, lista de lances importantes, mapa de finalizações, gols esperados, pressão, notas e a aba Leitura, que explica o que está acontecendo em campo e o que mudou depois da sua última mexida.
-- **Mercado:** negociação com clube e empresário, luvas, empréstimos, propostas por seus atletas, olheiros e garimpo.
+- **Mercado:** negociação com clube e empresário, luvas, empréstimos, propostas por seus atletas, olheiros e garimpo. As janelas seguem o país de quem compra.
+- **Regulamentos:** cada um dos 19 campeonatos tem regra própria de inscrição (lista, jovens, estrangeiros, prazo, troca de clube). Fica em Mercado, aba Inscrições.
 - **Clube:** finanças, banco, patrocínio, ingresso, ampliação do estádio, cinco instalações, comissão técnica, base e peneira.
 - **História:** jornal, torcida comentando, entrevistas, eventos de vestiário, diretoria, demissão, convites, formação e cursos do treinador, troféus, recordes e prêmios do ano.
 - **Online:** salas de 2 a 8 técnicos. Com dois é duelo; com mais gente é liga, todos contra todos, com tabela e conversa. Dá para levar o time da sua carreira. A partida roda no servidor, então ninguém altera o placar pelo navegador.
@@ -44,6 +45,17 @@ Além de passe, condução, chute e cruzamento, o motor conhece: tabela, virada 
 ## Novidades
 
 As notícias da página inicial ficam em `js/novidades.js`. Na cópia do projeto (não no site publicado) a página inicial mostra "Escrever novidade": o texto aparece na hora nessa cópia e o botão "Baixar novidades.js" gera o arquivo para colocar no lugar do antigo antes de publicar.
+
+## Inscrições e contratações
+
+As regras valem para o seu time e para os rivais e ficam em `js/regras.js`, no bloco `D.REG`. Cada campeonato mostra na tela de onde a regra veio: texto oficial, imprensa ou adaptação do jogo.
+
+- **Brasil:** lista de 30 mais 20 sub-23 e 8 estrangeiros por súmula em 2027, com os cortes já aprovados até 2030. A Série C usa a regra da Série A por adaptação.
+- **Inglaterra:** quem vem de fora precisa de 15 pontos para o visto, pela tabela 2026/27. Minutos, nível da liga, torneio continental e posição do clube contam. A convocação para a seleção é aproximada pela força do jogador.
+- **Espanha, Itália, Alemanha, Portugal e Argentina:** cotas de extracomunitários, de formados no país e de estrangeiros sob contrato.
+- **Fifa:** três registros e dois clubes em campo por ano, e nenhum menor de 18 anos em transferência internacional, salvo a exceção europeia.
+- **Estimativas:** a base não traz segundo passaporte nem clube formador. Quem passaria da cota no primeiro dia é tratado como regular, e a cidadania sai com o tempo de residência.
+- **Padrão de compra:** cada clube tem um perfil (`X.prof`) e cada liga tem os mercados onde costuma comprar (`D.MKT`). Da América do Sul, a Europa leva jovens; das Séries B e C, só promessa ou quem já sobra. Esses pesos são estimativas do jogo.
 
 ## Formação do treinador
 
@@ -71,6 +83,7 @@ A versão sem servidor (carreira, amistoso e desafio por código) fica em `site/
 - `js/engine.js` motor da partida, usado no navegador e no servidor
 - `js/lance.js` motor dos jogos que você não assiste
 - `js/game.js` carreira, calendário, mercado e finanças
+- `js/regras.js` janelas, regulamentos, inscrições, visto e padrão de contratação
 - `js/story.js` imprensa, eventos e narração
 - `js/reais.js` elencos reais, um jogador por linha, pode editar à mão
 - `js/data.js`, `js/gen.js`, `js/art.js` clubes, geração de jogadores e desenhos
@@ -79,4 +92,4 @@ A versão sem servidor (carreira, amistoso e desafio por código) fica em `site/
 - `js/conta.js` conta do técnico e página inicial; `js/novidades.js` textos das novidades
 - `server.js` arquivos e salas online
 - `build.js` gera `dist/index.html`, a versão de um arquivo só, e `site/index.html`, a do GitHub Pages
-- `tools/` testes e calibragem do motor: `bateria.js` (regras da carreira), `efeitos.js` (peso de cada fator), `calibra.js` (médias de uma temporada), `ataque-online.js` (servidor) e `macaco.js` (cliques ao acaso na tela)
+- `tools/` testes e calibragem do motor: `bateria.js` (regras da carreira), `mercado.js` (quem compra de quem em N temporadas), `efeitos.js` (peso de cada fator), `calibra.js` (médias de uma temporada), `ataque-online.js` (servidor) e `macaco.js` (cliques ao acaso na tela)
