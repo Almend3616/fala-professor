@@ -4,6 +4,7 @@
    gerado e coloque no lugar deste. Também dá para editar à mão. */
 (function (root) {
   root.FP.D.NEWS = [
+    { d: '2026-12-13', tag: 'Novo', ttl: 'Estilos de jogo de verdade', txt: 'Tiki-taka, Gegenpress, Catenaccio, Cholismo, Jogo funcional e mais dez. Cada estilo mostra como joga, quem ficou famoso com ele, o que pede do elenco e o risco. Os outros clubes também seguem a escola do país e do técnico.' },
     { d: '2026-12-12', tag: 'Novo', ttl: 'Atributos com números reais', txt: 'Gols, assistências, cabeçadas, faltas, cartões e minutos da vida real agora moldam os atributos de quase 2.900 jogadores. Vale para carreiras novas. Os números aparecem no Histórico de cada um.' },
     { d: '2026-12-12', tag: 'Novo', ttl: 'Editor de jogadores', txt: 'Não concorda com um atributo? Abra o jogador, toque em Editar jogador e mude como quiser. Dá para guardar a edição para as próximas carreiras.' },
     { d: '2026-12-12', tag: 'Novo', ttl: 'Inscrições e mercado realista', txt: 'Cada campeonato tem regra própria de inscrição, estrangeiros e prazo. Os clubes contratam conforme o seu perfil, e a Europa não leva mais jogador comum da Série B. Veja em Mercado, aba Inscrições.' },

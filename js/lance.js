@@ -22,7 +22,7 @@
     // uma posse de bola inteira
     step() {
       if (this.done) return; this.tick++; const r = this.r, t = this.t, A = this.T[t], B = this.T[1 - t], a = A.tac, d = B.tac, dt = r.f(24, 56) * (1 - (a.tem - 2) * .06), ctr = this.ctr; this.ctr = false; this.clock += dt; this.poss[t] += dt;
-      for (const T of this.T) { T.n = T.on.filter(p => !p.off).length; const load = dt / 60 * (.0045 + (T.tac.pre - 2) * .0005 + (T.tac.tem - 2) * .0003) * (T.boost.cost || 1) * (1 + (11 - T.n) * .3); for (const p of T.on) if (!p.off && p.pos !== 'GOL') p.en = Math.max(.2, p.en - load * (2.05 - p.a.res * 1.77)); if (T.boost.t > 0 && (T.boost.t -= dt / 6) <= 0) T.boost = { cd: T.boost.cd }; if (T.boost.cd > 0) T.boost.cd -= dt / 6; }
+      for (const T of this.T) { T.n = T.on.filter(p => !p.off).length; const load = dt / 60 * (.0045 + (T.tac.pre - 2) * .00028 + (T.tac.tem - 2) * .00012) * (T.boost.cost || 1) * (1 + (11 - T.n) * .3); for (const p of T.on) if (!p.off && p.pos !== 'GOL') p.en = Math.max(.2, p.en - load * (2.05 - p.a.res * 1.77)); if (T.boost.t > 0 && (T.boost.t -= dt / 6) <= 0) T.boost = { cd: T.boost.cd }; if (T.boost.cd > 0) T.boost.cd -= dt / 6; }
       this.attack(t, A, B, a, d, ctr);
       while (this.lm < this.min) { this.lm++; this.calmDown(); if (this.lm % 5 === 0) this.coach(); }
       if (this.clock > ((this.half === 1 ? 45 + this.add[0] : 90 + this.add[1]) * 60)) { if (this.half === 1) { this.half = 2; this.clock = 2700; this.lm = 45; this.P.forEach(p => p.en = Math.min(1, p.en + .05)); this.t = 1; } else this.finish(); }

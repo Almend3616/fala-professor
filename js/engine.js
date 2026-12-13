@@ -161,7 +161,7 @@
       for (const t of [0, 1]) {
         const T = this.T[t], tac = T.tac, at = pt === t, bx = this.fx(t, b.x), by = this.fy(t, b.y), men = (tac.men - 2), on = T.on; if (T.setp > 0) T.setp -= .3;
         const defL = at ? clamp(bx * .56 + 9 + (tac.lin - 2) * 1.3 + men * 2.5, 17, 60) : clamp(bx * .52 + 1 + (tac.lin - 2) * 3 * clamp((bx - 22) / 35, 0, 1.4) + men * 1.2, 7, 48);
-        const span = at ? 41 + men * 2 : 31 - (tac.lin - 2) * .6, wf = at ? .9 + (tac.wid - 2) * .07 : .66 + (tac.wid - 2) * .03, sh = at ? .1 : .3;
+        const span = at ? 41 + men * 2 : 31 - (tac.lin - 2) * .6, wf = at ? .9 + (tac.wid - 2) * .05 : .66 + (tac.wid - 2) * .03, sh = at ? .1 : .3;
         let pres = null, cov = null; const pre = Math.min(4, tac.pre + (T.boost.press ? 1.5 : 0));
         if (!at && b.own && b.own.pos !== 'GOL') {
           const zone = 98 - pre * 14; // quanto maior a pressão, mais longe do próprio gol ela começa
@@ -191,7 +191,7 @@
             if (b.own) { const d = hyp(p.x - b.x, p.y - b.y); if (d < 7) { const ax = this.fx(t, p.x) - bx, ay = this.fy(t, p.y) - by; px += ax > 0 ? 3 : -2.5; py += ay > 0 ? 4 : -4; } }
           } else {
             px += (r.fwd || 0) * 2; if (s.y > .8) px = Math.max(px, Math.min(bx - 4, 46) + (tac.men >= 2 ? 6 : 1));
-            if (p === pres) { const gx = b.own, vx = b.own.vx * .35, vy = b.own.vy * .35; const dg = hyp(this.fx(t, gx.x), this.fy(t, gx.y) - GY) || 1; px = this.fx(t, b.x + vx) - this.fx(t, gx.x) / dg * .8; py = this.fy(t, b.y + vy) - (this.fy(t, gx.y) - GY) / dg * .8; sp = 1 + (pre - 2) * .035; }
+            if (p === pres) { const gx = b.own, vx = b.own.vx * .35, vy = b.own.vy * .35; const dg = hyp(this.fx(t, gx.x), this.fy(t, gx.y) - GY) || 1; px = this.fx(t, b.x + vx) - this.fx(t, gx.x) / dg * .8; py = this.fy(t, b.y + vy) - (this.fy(t, gx.y) - GY) / dg * .8; sp = 1 + (pre - 2) * .05; }
             else if (p === cov) { px = bx - 4; py = by + (by > GY ? -3 : 3); sp = .95; }
             else if (D.LINE[p.pos] < 2 || p.pos === 'VOL' || (r.press || 0) > .3 || (pre > 2 && D.LINE[p.pos] === 2)) {
               // marcação por zona: pega o atacante mais perigoso no setor
@@ -240,7 +240,7 @@
         let dx = p.tx - p.x, dy = p.ty - p.y; const d = hyp(dx, dy), want = Math.min(vm, d * 2.6), ac = (5.5 + p.a.ace * 6) * DT; if (d > .01) { dx = dx / d * want; dy = dy / d * want; }
         let ax = dx - p.vx, ay = dy - p.vy; const am = hyp(ax, ay); if (am > ac) { ax *= ac / am; ay *= ac / am; } p.vx += ax; p.vy += ay; p.x = clamp(p.x + p.vx * DT, -1.5, L + 1.5); p.y = clamp(p.y + p.vy * DT, -1.5, W + 1.5);
         const v = hyp(p.vx, p.vy); if (v > .6) p.hd = Math.atan2(p.vy, p.vx); else p.hd = Math.atan2(b.y - p.y, b.x - p.x);
-        const u = v / 8, T = this.T[p.t]; p.en = Math.max(.2, p.en - DT * (.00014 + .00084 * u * u) * (2.05 - p.a.res * 1.77) * (1 + (11 - T.n) * .3) * (1 + (T.tac.lin - 2) * .05 + (T.tac.pre - 2) * .07 + (T.tac.tem - 2) * .05) * (T.boost.cost || 1));
+        const u = v / 8, T = this.T[p.t]; p.en = Math.max(.2, p.en - DT * (.00014 + .00084 * u * u) * (2.05 - p.a.res * 1.77) * (1 + (11 - T.n) * .3) * (1 + (T.tac.lin - 2) * .03 + (T.tac.pre - 2) * .045 + (T.tac.tem - 2) * .035) * (T.boost.cost || 1));
       }
       // evita jogadores sobrepostos
       for (let i = 0; i < this.P.length; i++) for (let j = i + 1; j < this.P.length; j++) { const p = this.P[i], q = this.P[j]; if (p.off || q.off) continue; const dx = q.x - p.x, dy = q.y - p.y; if (Math.abs(dx) < .9 && Math.abs(dy) < .9) { const d = hyp(dx, dy) || .01; if (d < .9) { const u = (.9 - d) / 2 / d; p.x -= dx * u; p.y -= dy * u; q.x += dx * u; q.y += dy * u; } } }
@@ -313,7 +313,7 @@
     opp(p, r) { let n = 0, m = 99; for (const q of this.T[1 - p.t].on) if (!q.off) { const d = hyp(q.x - p.x, q.y - p.y); if (d < m) m = d; if (d < r) n++; } return [m, n]; }
     decide(p) {
       const t = p.t, T = this.T[t], tac = T.tac, r = p.r, x = this.fx(t, p.x), y = this.fy(t, p.y), [od, on] = this.opp(p, 4), men = tac.men - 2, rnd = this.r, dec = this.s(p, 'dec');
-      p.think = clamp(rnd.f(.35, .8) - (tac.tem - 2) * .08 + (T.boost.calm ? .1 : 0) + (.65 - dec) * 1.9, .12, 1.5);
+      p.think = clamp(rnd.f(.35, .8) - (tac.tem - 2) * .05 + (T.boost.calm ? .1 : 0) + (.65 - dec) * 1.9, .12, 1.5);
       if (p.pos === 'GOL') { this.pass(p, 'gk'); return; }
       const nz = u => u * (1 + rnd.g(0, clamp(.72 - dec * .72, .04, .55) * (od < 3 ? 1.6 - this.s(p, 'com') * .6 : .9))), gd = hyp(L - x, y - GY), here = threat(x, y), opts = [];
       // chute
@@ -350,7 +350,7 @@
           const ground = d < 33 && !(tac.dir === 4 && d > 22 && this.r.chance(.5)); let mg = 9; const v = ground ? 14.5 : 17;
           for (const e of opp) { const ex = this.fx(t, e.x) - x, ey = this.fy(t, e.y) - y, s = clamp((ex * (gx - x) + ey * (gy - y)) / d, 0, d); if (!ground && s < d - 6) continue; if (s < 1.2) continue; const pe = hyp(ex - (gx - x) * s / d, ey - (gy - y) * s / d), m = pe - (s / v) * 4.2 - .5; if (m < mg) mg = m; }
           let pr = sig(mg * .95 + (ground ? 1 : -.1)) * clamp(1.07 - d * (.0155 - pas * .0105), .3, .99); if (thr) pr *= (.5 + vis * .54) * clamp(.8 + (L - ln) / 130, .85, 1.2); if (!ground) pr *= .82 + q.a.tec * .12; pr = clamp(pr + this.r.g(0, clamp(.5 - dec * .56, .01, .3)), .03, .99);
-          const th = threat(gx, gy), loss = threat(L - gx, W - gy) * .55 + lossHere * .25; let u = pr * th - (1 - pr) * loss * (1.5 - men * .22) + (gx - x) * .00022 * (.6 + tac.dir * .28 + men * .12) * pr;
+          const th = threat(gx, gy), loss = threat(L - gx, W - gy) * .55 + lossHere * .25; let u = pr * th - (1 - pr) * loss * (1.5 - men * .04) + (gx - x) * .00022 * (.9 + tac.dir * .13 - men * (men < 0 ? .8 : .05)) * pr;
           u += pr * (x < 70 ? .006 : .003); const sw = !ground && Math.abs(gy - y) > 26 && mg > 5 && crowd > 1, lay = !!p.r.hold && od0 < 2.6 && gx < x - 2 && D.LINE[q.pos] === 2 && mg > 4; if (sw) u += .0035 * (1 + (tac.wid - 2) * .3); if (lay) u += .009; if (q.ovl && this.tick - q.ovl < 60) u += Math.abs(u) * .35 + .004;
           if (p.wallFor === q && this.tick - p.wallT < 45 && q.run > 0) u += Math.abs(u) * .45 + .006; else if (p.from === q && this.tick - p.fromT < 30) u *= .8; if (gkk && tac.dir < 2 && d < 25) u += .004; if (q.r.hold && tac.dir > 2) u += .003; if (tac.foc !== 2) u += (tac.foc === 1 ? (14 - Math.abs(gy - GY)) : tac.foc === 0 ? GY - gy : gy - GY) * .00006;
           u = u > 0 ? u * (1 + this.r.g(0, clamp(.62 - vis * .62, .04, .45))) : u; if (!best || u > best.u) best = { u, q, gx, gy, d, ground, pr, offs, thr, sw, lay, th: threat(x, y) };
@@ -360,11 +360,11 @@
     }
     pass(p, k) {
       const ps = this.bestPass(p, { k, thr: k === 'throw' }); const t = p.t;
-      if (k === 'gk' && (!ps || (this.r.chance(.16 + this.T[t].tac.dir * .13)))) { const g = this.T[t].on.filter(q => !q.off && q.slot.y > .5); const q = this.r.pick(g) || this.T[t].on[5]; return this.loft(p, q, this.fx(t, 50 + this.r.f(0, 16)), q.y + this.r.f(-4, 4)); }
+      if (k === 'gk' && (!ps || (this.r.chance(.26 + this.T[t].tac.dir * .08)))) { const g = this.T[t].on.filter(q => !q.off && q.slot.y > .5); const q = this.r.pick(g) || this.T[t].on[5]; return this.loft(p, q, this.fx(t, 50 + this.r.f(0, 16)), q.y + this.r.f(-4, 4)); }
       if (!ps) return false; this.doPass(p, ps, k); return true;
     }
     doPass(p, o, k) {
-      const t = p.t, pas = this.s(p, o.ground ? 'pas' : 'vis') * .6 + this.s(p, 'tec') * .4, [od] = this.opp(p, 3), sd = .062 * Math.exp((.65 - pas) * 5) * (1 + clamp((3 - od) / 3, 0, 1) * clamp(2.6 - this.s(p, 'com') * 1.7 - this.s(p, 'tec') * 1.2, .1, 1.9)) * (this.wet ? 1.12 : 1) * (k === 'throw' ? .5 : 1);
+      const t = p.t, pas = this.s(p, o.ground ? 'pas' : 'vis') * .6 + this.s(p, 'tec') * .4, [od] = this.opp(p, 3), sd = .062 * Math.exp((.65 - pas) * 5) * (1 + clamp((3 - od) / 3, 0, 1) * clamp(2.6 - this.s(p, 'com') * 1.7 - this.s(p, 'tec') * 1.2, .1, 1.9)) * (this.wet ? 1.12 : 1) * (k === 'throw' ? .5 : 1) * this.hurry(p) * (1 + (this.T[t].tac.dir - 2) * .07);
       const gx = this.fx(t, o.gx), gy = this.fy(t, o.gy); if (!o.ground) return this.loft(p, o.q, gx, gy, o);
       this.kick(p); const b = this.ball, a = Math.atan2(gy - b.y, gx - b.x) + this.r.g(0, sd), d = hyp(gx - b.x, gy - b.y), v0 = clamp(Math.sqrt(25 + 2 * 3.6 * d) * (1 + this.r.g(0, clamp(.3 - pas * .32, .015, .2))) * (o.thr ? .94 : 1.05), 6, 25);
       b.vx = Math.cos(a) * v0; b.vy = Math.sin(a) * v0; b.vz = k === 'throw' ? 2 : 0; if (k === 'throw') b.z = 1; this.setPass(p, o.q, o);
@@ -373,8 +373,10 @@
     kick(p) { const b = this.ball; b.own = null; b.last = p; b.lastT = p.t; b.tried = new Set([p.id]); b.tt = this.tick; b.shot = null; p.tk = .3; b.z = 0; for (const q of this.P) q.offs = false; this.T[p.t].ctr = 0; }
     setPass(p, q, o) { const t = p.t, ln = this.line(t), bx = this.fx(t, p.x); this.ball.pass = { p, to: q, t, o, th: o ? o.th : 0, q: this.s(p, 'pas') * .7 + this.s(p, 'vis') * .3 - MID }; p.ps++; this.T[t].st.ps++; if (!this.dead || this.dead.k !== 'throw' || this.ph !== 'play' || !p.restart) for (const r of this.T[t].on) { const mg = this.fx(t, r.x) - Math.max(ln, bx), j = this.r.g(.05, .16); r.offs = !r.off && mg > j && this.fx(t, r.x) > 52.5; r.mg = this.fx(t, r.x) > 52.5 ? mg : -9; r.mgT = this.tick; } }
     loft(p, q, gx, gy, o) {
-      this.kick(p); const b = this.ball, sk = this.s(p, p.pos === 'GOL' ? 'rep' : 'pas'), d0 = hyp(gx - b.x, gy - b.y), er = d0 * .092 * Math.exp((.65 - sk) * 2.8); gx += this.r.g(0, er); gy += this.r.g(0, er); const d = hyp(gx - b.x, gy - b.y), v = clamp(12 + d * .16, 12, 22), t = d / v; b.vx = (gx - b.x) / t; b.vy = (gy - b.y) / t; b.vz = 4.9 * t; b.z = .1; this.setPass(p, q, o); return true;
+      this.kick(p); const b = this.ball, sk = this.s(p, p.pos === 'GOL' ? 'rep' : 'pas'), d0 = hyp(gx - b.x, gy - b.y), er = d0 * .092 * Math.exp((.65 - sk) * 2.8) * this.hurry(p); gx += this.r.g(0, er); gy += this.r.g(0, er); const d = hyp(gx - b.x, gy - b.y), v = clamp(12 + d * .16, 12, 22), t = d / v; b.vx = (gx - b.x) / t; b.vy = (gy - b.y) / t; b.vz = 4.9 * t; b.z = .1; this.setPass(p, q, o); return true;
     }
+    // pressão alta aperta quem está com a bola longe do ataque; time que espera deixa passar com calma
+    hurry(p) { const x = this.fx(p.t, p.x); if (x > 72 || p.pos === 'GOL') return 1; const pre = this.T[1 - p.t].tac.pre + (this.T[1 - p.t].boost.press ? 1 : 0) - 2; return 1 + clamp((9 - this.opp(p, 9)[0]) / 6, 0, 1) * pre * .13; }
     clear(p) { this.loft(p, null, p.x + this.dir[p.t] * this.r.f(28, 48), p.y + this.r.f(-22, 22)); this.ball.pass = null; }
     cutback(p, q) { const t = p.t, b = this.ball; this.kick(p); const gx = q.x + q.vx * .3, gy = q.y + q.vy * .3, d = hyp(gx - b.x, gy - b.y), sk = this.s(p, 'pas') * .6 + this.s(p, 'tec') * .4, a = Math.atan2(gy - b.y, gx - b.x) + this.r.g(0, .07 * Math.exp((.65 - sk) * 4)), v0 = clamp(Math.sqrt(25 + 7.2 * d) * 1.15, 8, 24); b.vx = Math.cos(a) * v0; b.vy = Math.sin(a) * v0; this.setPass(p, q, { th: .08 }); q.fst = this.tick; q.fk_ = null; this.log('cutback', { t, p: p.id, p2: q.id }); p.think = .5; }
     cross(p, setp, o) {

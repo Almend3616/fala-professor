@@ -92,17 +92,22 @@
   FP.repOvr = rep => rep * .86 + 6;
   Gen.age = (r, i) => i % 5 === 4 ? r.i(17, 20) : clamp(Math.round(r.g(26, 4)), 19, 37);
 
+  // estilo de um clube: o do técnico, se for conhecido; senão a escola do país e a força do clube dentro da liga
+  Gen.style = (r, c, coach) => {
+    if (D.STYTEC[coach]) return D.STYTEC[coach]; const l = D.LEAGUES.find(x => x.id === c.lg), m = l ? FP.avg(l.clubs, x => x.rep) : c.rep, d = clamp((c.rep - m) / 8, -1.5, 1.5), N = D.STYNAT[c.nat] || {};
+    return r.w(Object.keys(D.STYLES), k => { const g = D.STYINF[k].g; return (N[k] || 1) * ({ 'Retranca': .15, 'Futebol total': .3, 'Catenaccio': .5 }[k] || 1) * Math.exp(d * (g === 'Posse' ? .6 : g === 'Pressão' ? .35 : g === 'Defesa' ? -.8 : -.3)); });
+  };
   Gen.club = (r, c, o) => {
     const W = FP.wageFor(FP.repOvr(c.rep) - 3) * 25;
     const st = () => clamp(Math.round(c.rep / 10.5 + r.g(-.6, .8)), 1, 10);
-    const styles = Object.keys(D.STYLES);
-    return {
+    const k = {
       id: o.id, name: c.name, ab: c.ab, city: c.city, c1: c.c1, c2: c.c2, pat: c.pat, rep: c.rep, rep0: c.rep, stad: c.stad, cap: c.cap, mas: c.mas, nat: o.nat, lg: o.lg,
       cash: FP.round2(W * r.f(2.5, 5)), tkt: Math.round((18 + Math.pow(Math.max(0, c.rep - 40), 1.25) * .75) / 5) * 5,
       fac: { tra: st(), aca: st(), med: st(), gra: st(), loj: st() }, staff: {}, fans: 60, board: 60,
       coach: (D.REAL && D.REAL[c.ab] && D.REAL[c.ab].coach) || r.pick(D.COACHF) + ' ' + r.pick(D.NAMES.BRA[1]), form: r.w(Object.keys(D.FORM), f => ({ '4-3-3': 5, '4-2-3-1': 5, '4-4-2': 4, '3-5-2': 2, '4-1-4-1': 2, '4-2-4': .4 }[f] || 1)),
-      style: r.pick(styles), tac: null, xi: null, bench: null, riv: [], tro: [], blt: { in: 0, out: 0 }, sq: []
+      style: '', tac: null, xi: null, bench: null, riv: [], tro: [], blt: { in: 0, out: 0 }, sq: []
     };
+    k.style = Gen.style(r, k, k.coach); if (r.chance(.6)) k.form = D.STYINF[k.style].form; return k;
   };
   /* jogador real: os dados vêm de js/reais.js e os atributos são estimados a partir da força */
   Gen.real = (q, ab, day, id) => {

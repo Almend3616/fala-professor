@@ -82,14 +82,52 @@
     tac: ['Divididas', ['Na bola', 'Cuidado', 'Normal', 'Firme', 'Chega junto']],
     foc: ['Lado do ataque', ['Esquerda', 'Centro', 'Livre', 'Direita']]
   };
+  /* Estilos de jogo: as instruções de cada um e a ficha (família, formação típica, ideia, referência, o que pede e o risco).
+     As instruções são a tradução do estilo para os controles deste jogo. */
   D.STYLES = {
-    'Joga bonito': { men: 3, tem: 2, wid: 2, pre: 2, lin: 3, dir: 0, tac: 1, foc: 2 },
-    'Sufoco': { men: 3, tem: 4, wid: 2, pre: 4, lin: 4, dir: 2, tac: 3, foc: 2 },
-    'Retranca e contra-ataque': { men: 1, tem: 3, wid: 2, pre: 1, lin: 1, dir: 3, tac: 2, foc: 2 },
-    'Chuveirinho': { men: 3, tem: 3, wid: 4, pre: 2, lin: 2, dir: 4, tac: 3, foc: 2 },
-    'Posse paciente': { men: 2, tem: 1, wid: 3, pre: 3, lin: 3, dir: 0, tac: 1, foc: 2 },
-    'Futebol de resultado': { men: 2, tem: 2, wid: 1, pre: 2, lin: 2, dir: 2, tac: 3, foc: 2 }
+    'Tiki-taka': { men: 2, tem: 1, wid: 2, pre: 4, lin: 3, dir: 0, tac: 1, foc: 2 },
+    'Jogo de posição': { men: 2, tem: 1, wid: 3, pre: 3, lin: 4, dir: 1, tac: 1, foc: 2 },
+    'Tiki-taka vertical': { men: 3, tem: 3, wid: 1, pre: 3, lin: 3, dir: 1, tac: 2, foc: 2 },
+    'Jogo funcional': { men: 3, tem: 2, wid: 0, pre: 3, lin: 3, dir: 0, tac: 1, foc: 2 },
+    'Gegenpress': { men: 3, tem: 4, wid: 2, pre: 4, lin: 4, dir: 2, tac: 3, foc: 2 },
+    'Vertical Red Bull': { men: 3, tem: 4, wid: 0, pre: 4, lin: 3, dir: 3, tac: 3, foc: 2 },
+    'Zona-pressão': { men: 2, tem: 3, wid: 1, pre: 3, lin: 4, dir: 2, tac: 2, foc: 2 },
+    'Homem a homem': { men: 3, tem: 3, wid: 3, pre: 4, lin: 2, dir: 2, tac: 4, foc: 2 },
+    'Futebol total': { men: 4, tem: 3, wid: 3, pre: 4, lin: 4, dir: 1, tac: 2, foc: 2 },
+    'Contra-ataque': { men: 1, tem: 4, wid: 2, pre: 1, lin: 1, dir: 3, tac: 2, foc: 2 },
+    'Jogo pelas pontas': { men: 3, tem: 3, wid: 4, pre: 2, lin: 2, dir: 3, tac: 2, foc: 2 },
+    'Jogo direto': { men: 2, tem: 3, wid: 2, pre: 2, lin: 1, dir: 4, tac: 3, foc: 2 },
+    'Cholismo': { men: 1, tem: 3, wid: 0, pre: 2, lin: 1, dir: 2, tac: 4, foc: 2 },
+    'Catenaccio': { men: 0, tem: 3, wid: 1, pre: 1, lin: 0, dir: 3, tac: 3, foc: 2 },
+    'Retranca': { men: 0, tem: 2, wid: 0, pre: 0, lin: 0, dir: 4, tac: 2, foc: 2 }
   };
+  D.STYINF = {
+    'Tiki-taka': { g: 'Posse', form: '4-3-3', t: 'Passe curto, triângulos e paciência até o adversário abrir. Perdeu a bola, pressiona na hora.', ex: 'Barcelona de Guardiola e Espanha de 2008 a 2012', pede: 'passe, técnica e decisão', risco: 'posse sem profundidade contra defesa fechada' },
+    'Jogo de posição': { g: 'Posse', form: '4-3-3', t: 'Cada um guarda a sua zona, os pontas abrem o campo e a bola procura o homem livre entre as linhas.', ex: 'Escola de Cruyff e Guardiola', pede: 'visão, passe e zagueiros que saem jogando', risco: 'espaço nas costas da linha alta' },
+    'Tiki-taka vertical': { g: 'Posse', form: '4-3-3', t: 'Toques rápidos de primeira, mas sempre para a frente e por dentro. É o Sarriball.', ex: 'Napoli de Maurizio Sarri', pede: 'técnica, aceleração e entrosamento', risco: 'pouca amplitude se o meio estiver congestionado' },
+    'Jogo funcional': { g: 'Posse', form: '4-2-3-1', t: 'Os jogadores se aproximam da bola, tabelam e trocam de lugar. A relação entre eles vale mais que a posição. Também chamado de relacionismo.', ex: 'Fluminense de Fernando Diniz, campeão da Libertadores de 2023', pede: 'drible, técnica e visão', risco: 'o lado oposto fica vazio' },
+    'Gegenpress': { g: 'Pressão', form: '4-2-3-1', t: 'Contrapressão: perdeu a bola, todos atacam para recuperar em segundos e finalizar com o rival desarrumado.', ex: 'Borussia Dortmund e Liverpool de Jürgen Klopp', pede: 'resistência, trabalho em equipe e velocidade', risco: 'cansaço no segundo tempo' },
+    'Vertical Red Bull': { g: 'Pressão', form: '4-2-2-2', t: 'Time estreito, pressão por dentro e passe vertical assim que rouba a bola. Posse longa não interessa.', ex: 'Leipzig e Salzburg na linha de Ralf Rangnick', pede: 'aceleração, desarme e resistência', risco: 'inversões de jogo e muito desgaste' },
+    'Zona-pressão': { g: 'Pressão', form: '4-4-2', t: 'Marcação por zona, linhas muito próximas, defesa adiantada e linha de impedimento.', ex: 'Milan de Arrigo Sacchi', pede: 'posicionamento, antecipação e entrosamento', risco: 'bola nas costas da zaga' },
+    'Homem a homem': { g: 'Pressão', form: '3-4-3', t: 'Cada um persegue o seu marcador no campo todo, e os alas chegam à área.', ex: 'Atalanta de Gian Piero Gasperini', pede: 'marcação, força e resistência', risco: 'quem perde o duelo abre um buraco' },
+    'Futebol total': { g: 'Pressão', form: '4-3-3', t: 'Todos atacam, todos defendem e trocam de posição o tempo inteiro.', ex: 'Ajax de Rinus Michels e Holanda de 1974', pede: 'jogadores versáteis e muito fôlego', risco: 'time aberto quando erra' },
+    'Contra-ataque': { g: 'Transição', form: '4-4-2', t: 'Atrai o adversário, rouba e sai em velocidade no espaço que ele deixou.', ex: 'Leicester campeão inglês em 2016', pede: 'velocidade e frieza na frente', risco: 'pouca bola contra quem também espera' },
+    'Jogo pelas pontas': { g: 'Transição', form: '4-4-2', t: 'Bola aberta, lateral ultrapassando e cruzamento para quem chega na área.', ex: 'Manchester United de Alex Ferguson', pede: 'cruzamento, velocidade e cabeceio', risco: 'meio-campo com menos gente' },
+    'Jogo direto': { g: 'Transição', form: '4-4-2', t: 'Bola longa para o centroavante, briga pela segunda bola e bola parada. É o route one inglês.', ex: 'Wimbledon dos anos 80 e Stoke de Tony Pulis', pede: 'força, impulsão e cabeceio', risco: 'devolve muito a bola' },
+    'Cholismo': { g: 'Defesa', form: '4-4-2', t: 'Bloco compacto e estreito, meio fechado, armadilha nas pontas e disputa de cada bola.', ex: 'Atlético de Madrid de Diego Simeone', pede: 'determinação, marcação e trabalho em equipe', risco: 'cria pouco quando sai atrás' },
+    'Catenaccio': { g: 'Defesa', form: '5-3-2', t: 'O ferrolho: marcação dura, um homem na sobra e contra-ataque com poucos.', ex: 'Inter de Milão de Helenio Herrera, nos anos 60', pede: 'marcação, posicionamento e desarme', risco: 'passa o jogo sem a bola' },
+    'Retranca': { g: 'Defesa', form: '5-4-1', t: 'Ônibus na frente do gol: todos atrás da linha da bola para segurar o resultado.', ex: 'Recurso de fim de jogo ou contra time muito superior', pede: 'concentração, cabeceio e um bom goleiro', risco: 'quase não ataca' }
+  };
+  D.STYGRP = ['Posse', 'Pressão', 'Transição', 'Defesa'];
+  D.styleOf = ins => Object.keys(D.STYLES).find(k => Object.keys(D.STYLES[k]).every(i => D.STYLES[k][i] === ins[i])) || '';
+  // nomes usados antes, para carreiras salvas
+  D.STYOLD = { 'Joga bonito': 'Jogo funcional', 'Sufoco': 'Gegenpress', 'Retranca e contra-ataque': 'Contra-ataque', 'Chuveirinho': 'Jogo direto', 'Posse paciente': 'Tiki-taka', 'Futebol de resultado': 'Cholismo' };
+  // escola de cada país (peso) e técnicos com estilo conhecido; são estimativas deste jogo
+  D.STYNAT = {
+    BRA: { 'Jogo funcional': 3, 'Contra-ataque': 2, 'Jogo pelas pontas': 2, 'Jogo de posição': 1.5 }, ARG: { 'Cholismo': 2, 'Jogo funcional': 1.5, 'Homem a homem': 1.5, 'Contra-ataque': 1.5 }, ING: { 'Jogo pelas pontas': 2, 'Jogo direto': 2, 'Gegenpress': 2, 'Jogo de posição': 2 },
+    ESP: { 'Tiki-taka': 3, 'Jogo de posição': 3, 'Cholismo': 2 }, ITA: { 'Catenaccio': 2, 'Homem a homem': 3, 'Zona-pressão': 2, 'Tiki-taka vertical': 2 }, ALE: { 'Gegenpress': 4, 'Vertical Red Bull': 3 }, POR: { 'Contra-ataque': 2.5, 'Zona-pressão': 2, 'Jogo de posição': 1.5 }
+  };
+  D.STYTEC = { 'Diego Simeone': 'Cholismo', 'Gian Piero Gasperini': 'Homem a homem', 'Raffaele Palladino': 'Homem a homem', 'Maurizio Sarri': 'Tiki-taka vertical', 'Roberto De Zerbi': 'Jogo de posição', 'Mikel Arteta': 'Jogo de posição', 'Enzo Maresca': 'Jogo de posição', 'Xabi Alonso': 'Jogo de posição', 'Hansi Flick': 'Gegenpress', 'Andoni Iraola': 'Gegenpress', 'Marco Rose': 'Vertical Red Bull', 'Oliver Glasner': 'Contra-ataque', 'José Mourinho': 'Contra-ataque', 'Abel Ferreira': 'Contra-ataque', 'José Bordalás': 'Jogo direto', 'Fernando Diniz': 'Jogo funcional' };
   D.defaultTac = () => ({ men: 2, tem: 2, wid: 2, pre: 2, lin: 2, dir: 2, tac: 2, foc: 2 });
 
   /* ---------- treino: [nome, descrição, atributos, carga] ---------- */
