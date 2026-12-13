@@ -65,7 +65,8 @@ Você começa com uma de cinco formações: nacional (CBF), sul-americana (Conme
 
 - **Elencos, técnicos e divisões:** Wikipédia, dezembro de 2026 (texto sob CC BY-SA). As Séries A, B e C já são as de 2027.
 - **Valor de mercado, posição, pé e contrato:** Transfermarkt, pelo conjunto aberto [transfermarkt-datasets](https://github.com/dcaribou/transfermarkt-datasets) (CC0), com valores até junho de 2026.
-- **O que é estimativa:** a força (geral), o potencial e os 30 atributos. A força sai do valor de mercado corrigido pela idade. Quem não tem valor publicado recebe uma força compatível com o clube.
+- **Estatísticas reais:** gols (e como saíram), assistências, cartões, minutos e vezes como capitão de 2.863 jogadores, de julho de 2024 a junho de 2026, do mesmo conjunto aberto. Cobre bem a Série A, a Argentina e as ligas europeias (de 61% a 84% dos jogadores), um quinto da Série B e quase nada da Série C. `python tools/estatisticas.py PASTA` refaz a coluna em `js/reais.js`.
+- **O que é estimativa:** a força (geral), o potencial e os 30 atributos. Quando há estatísticas, cada taxa por 90 minutos é comparada com a de jogadores da mesma posição e nível e muda a distribuição dos atributos, sem mudar a força. A força sai do valor de mercado corrigido pela idade. Quem não tem valor publicado recebe uma força compatível com o clube.
 - **O que é inventado:** os elencos de Anápolis e Gama, parte do Figueirense e de outros elencos curtos, os jogadores sem clube, os da base e os que surgem a cada ano.
 - **Diferenças da vida real:** a Série C tem 20 dos 24 clubes e a Argentina 20 dos 30. Todas as ligas correm de janeiro a dezembro.
 - **Escudos:** são desenhos próprios nas cores de cada clube, não os oficiais.
@@ -85,6 +86,7 @@ A versão sem servidor (carreira, amistoso e desafio por código) fica em `site/
 - `js/game.js` carreira, calendário, mercado e finanças
 - `js/regras.js` janelas, regulamentos, inscrições, visto e padrão de contratação
 - `js/story.js` imprensa, eventos e narração
+- `js/editor.js` editor de jogadores, com as edições guardadas por conta
 - `js/reais.js` elencos reais, um jogador por linha, pode editar à mão
 - `js/data.js`, `js/gen.js`, `js/art.js` clubes, geração de jogadores e desenhos
 - `js/pitch.js` campo em canvas e som

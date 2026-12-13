@@ -41,6 +41,20 @@
 
   const HGT = { GOL: 189, ZAG: 187, LD: 176, LE: 176, VOL: 181, MC: 178, MEI: 175, PD: 174, PE: 174, ATA: 182 };
   const GOOD = ['decisivo', 'profissional', 'garcom', 'lider', 'raiz', 'cobrador', 'foguete', 'muralha', 'ferro']; // a pessoas reais só atribuímos características positivas
+  /* Estatísticas reais viram perfil: cada taxa por 90 minutos é comparada com a de jogadores da mesma posição e do mesmo nível.
+     Poucos minutos puxam a taxa para a média. A força do jogador não muda: só a distribuição entre os atributos. */
+  const RATE = { g: s => s[2] - s[3] - s[4], h: s => s[4], l: s => s[5] + s[6], a: s => s[8] - s[9] - s[10], x: s => s[9], k: s => s[10] + s[6] * 2 + s[3] * .3, y: s => s[11] + s[12] * 2, c: s => s[7] };
+  const stF = s => Array.from({ length: 14 }, (_, i) => s[i] || 0), K0 = 1350; let REF = null;
+  const ref = () => {
+    if (REF) return REF; REF = {}; const by = {}; for (const ab in D.REAL) D.REAL[ab].p.forEach(q => { if (q.st) (by[D.roleGroup(q.pos)] = by[D.roleGroup(q.pos)] || []).push([stF(q.st), q.o]); });
+    const fit = (l, f) => { const n = l.length, mo = FP.sum(l.map(x => x[1])) / n, v = l.map(f), mv = FP.sum(v) / n; let a = 0, b = 0; l.forEach((x, i) => { a += (x[1] - mo) * (v[i] - mv); b += (x[1] - mo) ** 2; }); const m = a / (b || 1); return { mv, mo, m, sd: Math.sqrt(FP.sum(l.map((x, i) => (v[i] - mv - m * (x[1] - mo)) ** 2)) / n) || 1 }; };
+    for (const G in by) { const l = by[G], mt = FP.sum(l.map(x => x[0][0])); REF[G] = { min: fit(l, x => x[0][0]) }; for (const k in RATE) { const mu = FP.sum(l.map(x => RATE[k](x[0]))) / mt; REF[G][k] = { mu, ...fit(l, x => (RATE[k](x[0]) + mu * K0) / (x[0][0] + K0)) }; } } return REF;
+  };
+  Gen.prof = (st, pos, ovr) => { const G = ref()[D.roleGroup(pos)], s = stF(st), z = {}, f = (R, v) => clamp((v - R.mv - R.m * (ovr - R.mo)) / R.sd, -1.6, 2.3); if (!G) return null; z.min = f(G.min, s[0]); for (const k in RATE) z[k] = f(G[k], (RATE[k](s) + G[k].mu * K0) / (s[0] + K0)); z.cap = s[1] >= 10 ? s[13] / s[1] : 0; return z; };
+  const SHAPE = { fin: { g: 1.5, h: .4 }, com: { g: .5 }, cab: { h: 1.5 }, imp: { h: .8 }, lon: { l: 1.3 }, vis: { a: 1.1 }, pas: { a: .7 }, cru: { x: 1.4 }, bpa: { k: 1.8 }, agr: { y: 1.6 }, vel: { c: .5 }, ace: { c: .5 }, res: { min: .9 }, lid: { cap: 2 } };
+  const shape = (a, o, w, T) => { const z = Gen.prof(o.st, o.pos, o.ovr); if (!z) return; const e = Math.min(1, o.st[0] / 2500), gk = o.pos === 'GOL'; for (const k in SHAPE) { if (gk && k !== 'lid') continue; const b = w[k] ? T + (w[k] - 2) * .35 : T * .68; a[k] = b + (a[k] - b) * (1 - .6 * e); for (const q in SHAPE[k]) a[k] += SHAPE[k][q] * z[q]; a[k] = clamp(a[k], 1, 20); } };
+  // características que a estatística confirma; as que ela desmente saem
+  const stTr = st => { const s = stF(st), n = s[0] / 90, t = []; if (s[13] >= s[1] * .4 && s[1] >= 20) t.push('lider'); if (s[6] >= 2 || s[10] >= 6) t.push('cobrador'); if (s[8] >= 10 && s[8] / n >= .27) t.push('garcom'); if (s[2] >= 22 && s[2] / n >= .45) t.push('decisivo'); if (s[0] >= 8000) t.push('ferro'); return t; };
   Gen.player = (r, o) => {
     // o: {id, pos, ovr, age, nat, day, pa}
     const n = Gen.name(r, o.nat), pos = o.pos, w = D.W[pos], T = o.ovr / 5, a = {};
@@ -53,8 +67,10 @@
       else v = T * .68 + r.g(0, 2.2);
       a[k] = clamp(v, 1, 20);
     }
+    if (o.st) shape(a, o, w, T);
     if (o.age < 20) { a.for -= 1.2; a.com -= 1; } if (o.age > 31 && !gk) { a.vel -= 1.6; a.ace -= 1.6; a.com += 1; a.pos += 1; a.lid += 2; }
     const tr = []; const TK = o.real ? GOOD : Object.keys(D.TRAITS); if (r.chance(.5)) tr.push(r.pick(TK)); if (r.chance(.14)) { const t = r.pick(TK); if (!tr.includes(t)) tr.push(t); }
+    if (o.st && o.st[0] >= 1500) { const t = stTr(o.st), l = t.concat(tr.filter(x => !t.includes(x) && !['lider', 'cobrador', 'garcom', 'decisivo', 'ferro'].includes(x))).slice(0, 2); tr.length = 0; tr.push(...l); }
     if (tr.includes('foguete')) { a.vel += 2.5; a.ace += 2.5; } if (tr.includes('cobrador')) a.bpa += 5; if (tr.includes('lider')) a.lid += 5; if (tr.includes('muralha')) a.for += 2; if (tr.includes('esquentado')) a.agr += 4;
     for (const k of D.AK) a[k] = clamp(a[k], 1, 20);
     const p = { id: o.id, nm: n.nm, full: n.full, nat: o.nat, pos, alt: [], a, b: o.day - Math.floor((o.age + r.f(0, .99)) * 365.25) };
@@ -91,10 +107,13 @@
   /* jogador real: os dados vêm de js/reais.js e os atributos são estimados a partir da força */
   Gen.real = (q, ab, day, id) => {
     const r = new FP.RNG(FP.hash(ab + q.nm + q.b.join('')) || 1), b = FP.date.of(q.b[0], q.b[1], q.b[2]);
-    const p = Gen.player(r, { id, pos: q.pos, ovr: q.o, pa: Math.max(q.pa, q.o), age: FP.age({ b }, day), nat: q.nat, day, real: 1 });
+    const p = Gen.player(r, { id, pos: q.pos, ovr: q.o, pa: Math.max(q.pa, q.o), age: FP.age({ b }, day), nat: q.nat, day, real: 1, st: q.st });
     p.nm = q.nm; p.full = q.full; p.b = b; p.rl = 1; p.alt = q.alt.concat(p.alt.filter(x => !q.alt.includes(x))).slice(0, 2); if (q.h) p.h = q.h; if (q.foot) p.foot = q.foot; if (q.n) p.n = q.n;
     if (q.end) p.end = q.end; return p;
   };
+  let IDX = null; // estatísticas reais de um jogador da carreira (não vão para o arquivo salvo)
+  Gen.realOf = p => { if (!p.rl) return null; if (!IDX) { IDX = {}; for (const ab in D.REAL) D.REAL[ab].p.forEach(q => { IDX[q.full + FP.date.of(q.b[0], q.b[1], q.b[2])] = { ...q, ab }; }); } return IDX[((p.ed && p.ed.full) || p.full) + p.b] || null; };
+  Gen.stOf = p => { const q = Gen.realOf(p); return q && q.st ? stF(q.st) : null; };
   const fill = (out, T, r, club, day, nid) => {
     const cnt = ps => out.filter(p => ps.includes(p.pos) || p.alt.some(x => ps.includes(x))).length, add = pos => out.push(Gen.player(r, { id: nid(), pos, ovr: clamp(T + r.g(-4, 2), 28, 80), age: Gen.age(r, out.length), nat: r.chance(.95) ? club.nat : pickNat(r, club.nat), day }));
     [[['GOL'], 2], [['ZAG'], 3], [['LD'], 1], [['LE'], 1], [['VOL', 'MC'], 4], [['VOL', 'MC', 'MEI'], 6], [['ATA'], 1], [['PD', 'PE', 'ATA'], 4]].forEach(([ps, n]) => { while (cnt(ps) < n) add(r.pick(ps)); });
