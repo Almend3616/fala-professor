@@ -40,7 +40,7 @@ Para conferir: `node tools/efeitos.js` coloca dois times idênticos em campo, mu
 
 ## Jogadas do 2D
 
-Além de passe, condução, chute e cruzamento, o motor conhece: tabela, virada de jogo, bola enfiada, lançamento, pivô, ultrapassagem do lateral, apoio do centroavante, diagonal do ponta, cruzamento na primeira ou na segunda trave, cruzamento antecipado, bola rolada para trás da linha de fundo, domínio orientado, domínio ruim, toque de primeira, voleio, cobertura, carrinho, antecipação e os nomes dos dribles. Na bola parada há escanteio na primeira trave, na segunda, curto e rolado para a entrada da área, barreira nas faltas e lateral jogado na área. As jogadas ensaiadas se escolhem em Tática, Bola parada. Cada jogada depende dos atributos de quem participa e aparece com o nome sobre o jogador e na narração.
+Além de passe, condução, chute e cruzamento, o motor conhece: tabela, virada de jogo, bola enfiada, lançamento, pivô, ultrapassagem do lateral, apoio do centroavante, diagonal do ponta, cruzamento na primeira ou na segunda trave, cruzamento antecipado, bola rolada para trás da linha de fundo, domínio orientado, domínio ruim, toque de primeira, voleio, cobertura, carrinho, antecipação e os nomes dos dribles. Na bola parada há escanteio na primeira trave, na segunda, curto e rolado para a entrada da área, barreira nas faltas e lateral jogado na área. As jogadas ensaiadas se escolhem em Tática, Bola parada. Cada jogada depende dos atributos de quem participa.
 
 ## Novidades
 

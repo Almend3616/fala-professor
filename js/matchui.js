@@ -19,8 +19,6 @@
   act.fgo = () => { if (F.a === F.b) return U.toast('Escolha dois clubes diferentes'); FP.Snd.init(); U.close(); const s = Date.now() % 1000; FP.friendly(FP.mkTeam(F.w.find(w => w.o.id === F.a), s), FP.mkTeam(F.w.find(w => w.o.id === F.b), s), {}); }; act.fend = () => { U.close(); if (FP.G) U.go('home'); else U.title(); };
 
   /* ---------- transmissão ---------- */
-  // nome da jogada que aparece sobre o jogador no 2D: [texto, 1 se vale para o segundo jogador do lance]
-  const TAGS = { tabela: ['Tabela'], virada: ['Virada de jogo'], enfiada: ['Enfiada'], lancamento: ['Lançamento'], pivo: ['Pivô'], ultrap: ['Ultrapassagem', 1], cutback: ['Rola para trás'], dominio: ['Domínio orientado'], mau: ['Matou mal'], carrinho: ['Carrinho'], intercept: ['Antecipou'], curto: ['Escanteio curto'], ensaiada: ['Jogada ensaiada'], lateral: ['Lateral na área'], drib: ['Drible'], cross: [''], shot: [''], block: ['Travou', 1] }, MV = { caneta: 'Caneta', chapeu: 'Chapéu', elastico: 'Elástico', corte: 'Corte', pedalada: 'Pedalada', vaca: 'Drible da vaca', arranque: 'Arrancada', ginga: 'Ginga' };
   class Live {
     // src: Match local ou espelho online com a mesma forma
     constructor(m, src, o) {
@@ -42,7 +40,6 @@
     events() {
       const e = this.e, m = this.m; while (this.evi < e.ev.length) {
         const v = e.ev[this.evi++], tx = S.narrate(v, this.names, [m.home.name, m.away.name]); if (!tx) continue; const big = S.big(v.k); if (big || v.k === "yellow") this.lines.unshift([v.mt, tx, v.k, v.t]); if (big || !this.hold || performance.now() > this.hold) { $('#nm').textContent = v.mt + "'"; $('#nt').textContent = tx; if (big) this.hold = performance.now() + 2600; }
-        const tg = TAGS[v.k], tt = !tg ? '' : v.k === 'drib' ? (MV[v.mv] || 'Drible') : v.k === 'cross' ? (v.kd === 'near' ? 'Primeira trave' : v.kd === 'far' ? 'Segunda trave' : v.kd === 'early' ? 'Cruzamento antecipado' : '') : v.k === 'shot' ? (v.chip ? 'Cobertura' : v.vol ? 'Voleio' : v.first ? 'De primeira' : v.head ? 'Cabeçada' : v.d > 21 && !v.fk ? 'De longe' : '') : tg[0]; if (tt && this.view !== 'list') this.pit.tag(tg[1] ? v.p2 : v.p, tt);
         if (v.k === 'goal') { const p = this.find(v.p), c = v.t ? m.away : m.home, b = m.look(v.p); this.pit.goal(this.cur.b.x > 52 ? 1 : 0); FP.Snd.roar(v.t === 0 ? .75 : .3); const k = FP.kits(m.home, m.away)[v.t], on = FP.col.on(k.c); $('#gl').innerHTML = `<div class="gol_"><div style="background:${k.c};color:${on};border-bottom:8px solid ${k.c2}">${b && b.full ? A.face(b, 110, k) : A.crest(c, 90)}<span><big>GOL!</big>${esc(p ? p.nm : '')}${v.own ? ' (contra)' : ''}<br>${esc(c.name)}</span></div></div>`; clearTimeout(this.gt); this.gt = setTimeout(() => { const g = $('#gl'); if (g) g.innerHTML = ''; }, 4200); } else if (v.k === 'save' || v.k === 'post' || v.k === 'miss') FP.Snd.roar(.2); else if (v.k === 'shot') FP.Snd.kick(); else if (['foul', 'offside', 'pen', 'yellow', 'red'].includes(v.k)) FP.Snd.whistle(1);
         if (v.k === 'half' && !this.net) { this.pause = true; FP.Snd.whistle(2); this.half(); } if (v.k === 'end') { FP.Snd.whistle(3); this.finish(); } if (big) this.panel(1);
       } if (this.lines.length > 160) this.lines.length = 160;
