@@ -1,0 +1,6 @@
+// Placar médio do motor 2D em jogos reais da carreira: node tools/real.js 40
+['util','data','reais','gen','art','engine','lance', 'game','story'].forEach(f => require('../js/' + f + '.js'));
+const FP = globalThis.FP, X = FP.X, N = +process.argv[2] || 30; const w = X.worldClubs().filter(w => w.o.lg === 'BRA1').sort((a, b) => b.c.rep - a.c.rep)[+process.argv[3] || 1];
+X.newGame({ coach: 'Teste', club: w.o.id, rep: 60, seed: 5 }); const G = FP.G, ms = Object.values(G.M).filter(m => m.h === G.me || m.a === G.me).slice(0, N); let gf = 0, ga = 0, v = 0, e = 0, sh = 0, sa = 0;
+ms.forEach((m, i) => { const a = new FP.Match({ home: X.spec(m.h, m), away: X.spec(m.a, m), weather: 'limpo', seed: i * 77 + 3 }); a.runAll(true); const t = m.h === G.me ? 0 : 1, s = a.score, st = a.stats(); gf += s[t]; ga += s[1 - t]; sh += st[t].sh; sa += st[1 - t].sh; if (s[t] > s[1 - t]) v++; else if (s[t] === s[1 - t]) e++; process.stdout.write(`${t ? 'F' : 'C'}${X.C(t ? m.h : m.a).rep}:${s[t]}-${s[1 - t]} `); });
+console.log(`\n${X.me().name} rep ${X.me().rep}: ${v}V ${e}E ${ms.length - v - e}D, gols ${(gf / ms.length).toFixed(2)} x ${(ga / ms.length).toFixed(2)}, chutes ${(sh / ms.length).toFixed(1)} x ${(sa / ms.length).toFixed(1)}`);

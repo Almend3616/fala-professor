@@ -1,0 +1,11 @@
+// Temporada inteira do Brasileirão no motor 2D e no motor dos outros jogos: node tools/calibra.js [jogos] [processos]
+const { fork } = require('child_process');
+if (process.send) {
+  ['util', 'data', 'reais', 'gen', 'art', 'engine', 'lance', 'game', 'story'].forEach(f => require('../js/' + f + '.js')); const X = FP.X, [, , N, P, I] = process.argv.map(Number); X.newGame({ coach: 'T', club: 1, seed: 5 });
+  const ms = Object.values(FP.G.M).filter(m => m.c === 'BRA1').slice(0, N), out = { Match: [], Lance: [] };
+  ms.forEach((m, i) => { for (const [k, reps] of [['Match', 1], ['Lance', 4]]) for (let j = 0; j < reps; j++) { if (i % P !== I) continue; const e = new FP[k]({ home: X.spec(m.h, m), away: X.spec(m.a, m), seed: i * 31 + j * 7919 + 1 }); e.runAll(true); const s = e.stats(), q = a => s[0][a] + s[1][a], f = e.P.filter(p => !p.off && p.m0 === 0 && p.pos !== 'GOL'); out[k].push([e.score[0], e.score[1], q('sh'), q('so'), q('xg'), q('co'), q('fo'), q('yc'), q('rc'), f.reduce((s, p) => s + p.en, 0) / (f.length || 1), X.C(m.h).rep - X.C(m.a).rep, (s[0].pk + s[1].pk) / (s[0].ps + s[1].ps) * 100]); } });
+  process.send(out, () => process.exit());
+} else {
+  const N = +process.argv[2] || 380, P = +process.argv[3] || 6; let left = P; const all = { Match: [], Lance: [] };
+  for (let i = 0; i < P; i++) fork(__filename, [N, P, i]).on('message', o => { for (const k in o) all[k].push(...o[k]); if (--left) return; for (const k in all) { const r = all[k], n = r.length, av = i => r.reduce((s, x) => s + x[i], 0) / n, pc = (l, f) => Math.round(l.filter(f).length / (l.length || 1) * 100), d = x => Math.sign(x[0] - x[1]), fv = r.filter(x => Math.abs(x[10]) > 8); console.log(`${k} (${n}): gols ${av(0).toFixed(2)} x ${av(1).toFixed(2)} | casa V/E/D ${pc(r, x => d(x) > 0)}/${pc(r, x => !d(x))}/${pc(r, x => d(x) < 0)} | chutes ${av(2).toFixed(1)} alvo ${av(3).toFixed(1)} xG ${av(4).toFixed(2)} | passes ${av(11).toFixed(0)}% | escanteios ${av(5).toFixed(1)} faltas ${av(6).toFixed(1)} amarelos ${av(7).toFixed(1)} vermelhos ${av(8).toFixed(2)} | energia no fim ${av(9).toFixed(2)} | favorito claro vence ${pc(fv, x => d(x) * x[10] > 0)}% e perde ${pc(fv, x => d(x) * x[10] < 0)}% (${fv.length})`); } });
+}

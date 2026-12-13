@@ -1,0 +1,8 @@
+{
+  "name": "fala-professor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Jogo de gerenciamento de futebol para navegador, com carreira, partidas 2D e salas online",
+  "scripts": { "start": "node server.js", "build": "node build.js" },
+  "engines": { "node": ">=18" }
+}
