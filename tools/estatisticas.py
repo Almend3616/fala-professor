@@ -59,7 +59,8 @@ n = 0
 for i, l in enumerate(L):
     cauda = '`);' if l.endswith('`);') else ''; a = l[:len(l) - len(cauda)].split('~')
     if len(a) < 10 or not re.fullmatch(r'\d+-\d+-\d+', a[5]): continue
-    a = (a + [''] * 12)[:12]; s = S.get(quem.get(i))
+    dono = a[13] if len(a) > 13 else ''; a = (a + [''] * 12)[:12]; s = S.get(quem.get(i))
     if s and s[0] >= MINIMO: a.append(re.sub(r'(,0)+$', '', ','.join(str(int(x)) for x in s))); n += 1
+    if dono: a = (a + [''])[:13] + [dono]
     L[i] = '~'.join(a) + cauda
 open(ARQ, 'w', encoding='utf8', newline='').write(fim.join(L)); print('com estatísticas', n)

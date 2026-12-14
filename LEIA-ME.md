@@ -94,4 +94,4 @@ A versão sem servidor (carreira, amistoso e desafio por código) fica em `site/
 - `js/conta.js` conta do técnico e página inicial; `js/novidades.js` textos das novidades
 - `server.js` arquivos e salas online
 - `build.js` gera `dist/index.html`, a versão de um arquivo só, e `site/index.html`, a do GitHub Pages
-- `tools/` testes e calibragem do motor: `bateria.js` (regras da carreira), `mercado.js` (quem compra de quem em N temporadas), `efeitos.js` (peso de cada fator), `estilos.js` (compara os estilos de jogo entre times iguais), `calibra.js` (médias de uma temporada), `ataque-online.js` (servidor) e `macaco.js` (cliques ao acaso na tela)
+- `tools/` testes e calibragem do motor: `bateria.js` (regras da carreira), `mercado.js` (quem compra de quem em N temporadas), `efeitos.js` (peso de cada fator), `estilos.js` (compara os estilos de jogo entre times iguais), `aplicar-contratos.js` (passa a lista contratos.csv para js/reais.js), `calibra.js` (médias de uma temporada), `ataque-online.js` (servidor) e `macaco.js` (cliques ao acaso na tela)

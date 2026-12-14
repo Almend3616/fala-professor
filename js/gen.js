@@ -114,7 +114,7 @@
     const r = new FP.RNG(FP.hash(ab + q.nm + q.b.join('')) || 1), b = FP.date.of(q.b[0], q.b[1], q.b[2]);
     const p = Gen.player(r, { id, pos: q.pos, ovr: q.o, pa: Math.max(q.pa, q.o), age: FP.age({ b }, day), nat: q.nat, day, real: 1, st: q.st });
     p.nm = q.nm; p.full = q.full; p.b = b; p.rl = 1; p.alt = q.alt.concat(p.alt.filter(x => !q.alt.includes(x))).slice(0, 2); if (q.h) p.h = q.h; if (q.foot) p.foot = q.foot; if (q.n) p.n = q.n;
-    if (q.end) p.end = q.end; return p;
+    if (q.end) p.end = Math.max(q.end, FP.date.y(day)); if (q.ow) p.ow = q.ow; return p; // contrato que vencia antes da estreia vale por mais uma temporada
   };
   let IDX = null; // estatísticas reais de um jogador da carreira (não vão para o arquivo salvo)
   Gen.realOf = p => { if (!p.rl) return null; if (!IDX) { IDX = {}; for (const ab in D.REAL) D.REAL[ab].p.forEach(q => { IDX[q.full + FP.date.of(q.b[0], q.b[1], q.b[2])] = { ...q, ab }; }); } return IDX[((p.ed && p.ed.full) || p.full) + p.b] || null; };

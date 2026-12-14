@@ -4,6 +4,7 @@
    gerado e coloque no lugar deste. Também dá para editar à mão. */
 (function (root) {
   root.FP.D.NEWS = [
+    { d: '2026-12-13', tag: 'Novo', ttl: 'Contratos e empréstimos reais', txt: 'Mais de 3.400 jogadores com o ano certo do fim do contrato e 506 emprestados marcados com o clube dono. No fim da primeira temporada, cada um volta para casa. Vale para carreiras novas.' },
     { d: '2026-12-13', tag: 'Novo', ttl: 'Estilos de jogo de verdade', txt: 'Tiki-taka, Gegenpress, Catenaccio, Cholismo, Jogo funcional e mais dez. Cada estilo mostra como joga, quem ficou famoso com ele, o que pede do elenco e o risco. Os outros clubes também seguem a escola do país e do técnico.' },
     { d: '2026-12-12', tag: 'Novo', ttl: 'Atributos com números reais', txt: 'Gols, assistências, cabeçadas, faltas, cartões e minutos da vida real agora moldam os atributos de quase 2.900 jogadores. Vale para carreiras novas. Os números aparecem no Histórico de cada um.' },
     { d: '2026-12-12', tag: 'Novo', ttl: 'Editor de jogadores', txt: 'Não concorda com um atributo? Abra o jogador, toque em Editar jogador e mude como quiser. Dá para guardar a edição para as próximas carreiras.' },
